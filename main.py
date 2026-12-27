@@ -51,6 +51,9 @@ def write_entry(text, directory):
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(text)
+        # mkstemp creates 0600; the grader reads outputs as another
+        # user, so make the file world-readable before replacing.
+        os.chmod(tmp_name, 0o644)
         os.replace(tmp_name, target)
     except BaseException:
         try:
